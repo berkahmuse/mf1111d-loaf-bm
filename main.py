@@ -101,6 +101,8 @@ for y in range(sky.height):
     t=y/sky.height
     col = lerp(C('#8fd0cf'), C('#ffd9a0'), min(1,t*1.25)) if t<0.72 else lerp(C('#ffd9a0'), C('#ffb59b'), (t-0.72)/0.28)
     sd.line([(0,y),(sky.width,y)], fill=col)
+sd.ellipse([(-80)*S,470*S,420*S,760*S], fill=C('#7fb98d'))
+sd.ellipse([300*S,510*S,760*S,780*S], fill=C('#5f9e76'))
 mask = Image.new('L', sky.size, 0)
 ImageDraw.Draw(mask).ellipse((0,0,sky.width,sky.height), fill=255)
 sky.putalpha(mask)
@@ -118,12 +120,6 @@ for a in range(0,360,30):
 for (cx,cy,sc) in [(430,250,1.0),(770,190,0.75),(500,470,0.65)]:
     for dx,dy,r in [(-52,8,34),(0,-12,46),(54,8,36),(0,16,52)]:
         cv.ell((cx+(dx-r)*sc,cy+(dy-r*0.62)*sc,cx+(dx+r)*sc,cy+(dy+r*0.62)*sc), fill=C('#fff7ea',225))
-# hills
-cv.ell((wx-wr-40,wy+150,wx+60,wy+wr+90), fill=C('#7fb98d'))
-cv.ell((wx-40,wy+190,wx+wr+60,wy+wr+110), fill=C('#5f9e76'))
-for i in range(26):  # hill sparkles / flowers
-    fx = wx-wr+60+rng.random()*(2*wr-120); fy = wy+215+rng.random()*105
-    cv.ell((fx,fy,fx+7,fy+7), fill=C(rng.choice(['#ffd9e8','#fff3c4','#ffffff']),200))
 # window frame + muntins
 cv.ell((wx-wr-16,wy-wr-16,wx+wr+16,wy+wr+16), outline=C('#fff6e6'), width=int(30*S))
 cv.ell((wx-wr-30,wy-wr-30,wx+wr+30,wy+wr+30), outline=C('#e8a87c'), width=int(7*S))
@@ -131,10 +127,10 @@ cv.line([(wx,wy-wr),(wx,wy+wr)], fill=C('#fff6e6',235), width=15)
 cv.line([(wx-wr,wy),(wx+wr,wy)], fill=C('#fff6e6',235), width=15)
 cv.ell((wx-24,wy-24,wx+24,wy+24), fill=C('#fff6e6'))
 # sill + plant + mug
-cv.rrect((wx-wr+40,wy+wr-16,wx+wr-40,wy+wr+22), 16, fill=C('#f2c49b'))
-cv.rrect((wx-wr+40,wy+wr-16,wx+wr-40,wy+wr+2), 8, fill=C('#ffd9ae'))
+cv.rrect((wx-120,wy+wr-16,wx+wr-30,wy+wr+22), 16, fill=C('#f2c49b'))
+cv.rrect((wx-120,wy+wr-16,wx+wr-30,wy+wr+2), 8, fill=C('#ffd9ae'))
 # plant left of sill
-px,py = 352,724
+px,py = 806,712
 cv.poly([(px-34,py),(px+34,py),(px+24,py+52),(px-24,py+52)], fill=C('#d96f57'))
 cv.rect((px-38,py-12,px+38,py+4), fill=C('#e8836a'))
 for a in (-55,-25,0,25,55):
@@ -142,7 +138,7 @@ for a in (-55,-25,0,25,55):
     cv.line([(px,py-8),(ex,ey)], fill=C('#4e8f66'), width=6)
     cv.ell((ex-17,ey-11,ex+17,ey+11), fill=C('#67b07e'))
 # mug right of sill
-mx,my=872,716
+mx,my=892,704
 cv.rrect((mx,my,mx+58,my+56),12, fill=C('#ef8fa8'))
 cv.arc((mx+42,my+8,mx+84,my+48),-80,80,fill=C('#ef8fa8'),width=9)
 cv.ell((mx+6,my+5,mx+52,my+19), fill=C('#8a5638'))
@@ -177,7 +173,7 @@ cv.soft_ell((120,884,520,958), C('#6e3f2a',120), 20)
 cv.soft_ell((600,896,980,962), C('#6e3f2a',80), 24)
 
 # ---- flour bag spilled (floor right) + spill + footprints ----
-bx,by=790,820
+bx,by=716,836
 blob(cv, bx+40, 936, 120, C('#ffffff',235), n=8, squash=0.30, seed=7)
 blob(cv, bx-60, 950, 74, C('#ffffff',220), n=7, squash=0.28, seed=3)
 # tipped bag
@@ -196,7 +192,8 @@ for i in range(4):
     bd.ellipse([(190-2)*S,(yy-9)*S,(190+20)*S,(yy+9)*S], fill=C('#e0a458'))
 bd.line([(180*S,208*S),(180*S,140*S)], fill=C('#c98a3f'), width=5*S)
 bag=bag.rotate(24, resample=Image.BICUBIC, expand=True)
-cv.paste(bag, (bx-30, by-96))
+bag=bag.resize((int(bag.width*0.82),int(bag.height*0.82)),Image.LANCZOS)
+cv.paste(bag, (bx-6, by-84))
 blob(cv, bx+96, 918, 58, C('#ffffff'), n=8, squash=0.4, seed=11)
 # flour footprints trailing to robot
 for i,(fx,fy,ang) in enumerate([(700,962,-18),(636,936,14),(574,966,-14),(512,940,12),(452,968,-10)]):
@@ -262,7 +259,7 @@ for (fx,fy,fr,sd_) in [(210,300,54,5),(470,300,66,9),(620,330,44,13),(330,380,50
     for i in range(27):
         a=2*math.pi*i/27; rr=fr*(0.7+0.4*abs(math.sin(a*4+sd_)))
         pts.append((fx+rr*math.cos(a), fy+rr*0.55*math.sin(a)))
-    L_poly(pts,fill=C('#ffffff',120))
+    L_poly(pts,fill=C('#ffffff',64))
 # crust speckles / blisters
 for i in range(130):
     a=rng.random()*2*math.pi; rr=math.sqrt(rng.random())
@@ -272,8 +269,9 @@ for i in range(130):
         L_ell((px2-r,py2-r*0.7,px2+r,py2+r*0.7),fill=C(rng.choice(['#b96f33','#8f5224','#f8cd8a']),150))
 # rotate whole loaf+board: lean LEFT (counter-clockwise sag)
 loaf_r = loaf.rotate(13, resample=Image.BICUBIC, expand=True)
+loaf_r = loaf_r.resize((int(loaf_r.width*0.86), int(loaf_r.height*0.86)), Image.LANCZOS)
 # paste: dominates right-upper; board underside lands near robot hands
-cv.paste(loaf_r, (300, 6))
+cv.paste(loaf_r, (316, -16))
 
 # steam curls above loaf (in scene space, after paste)
 for (sx,sy,sc) in [(560,120,1.0),(700,86,1.25),(836,140,0.85)]:
@@ -323,7 +321,7 @@ cv.ell((rx+30,682,rx+60,714),fill=C('#d9a066'))
 cv.ell((rx+36,688,rx+54,708),fill=C('#b97f4a'))
 # flour dust all over apron
 for (fx,fy,fr,sd_) in [(rx-58,700,40,31),(rx+62,764,46,37),(rx-6,828,52,41),(rx+30,682,30,43)]:
-    blob(cv, fx, fy, fr, C('#ffffff',215), n=7, squash=0.62, seed=sd_)
+    blob(cv, fx, fy, fr*0.78, C('#ffffff',185), n=7, squash=0.62, seed=sd_)
 for i in range(40):
     fx=rx-96+rng.random()*192; fy=652+rng.random()*186; r=rng.uniform(2,6)
     cv.ell((fx-r,fy-r,fx+r,fy+r),fill=C('#ffffff',190))
@@ -347,10 +345,10 @@ def hand(hx,hy):
         cv.rrect((hx+dx-8,hy-46,hx+dx+8,hy-8),8,fill=C('#f2c49b'))
         cv.rrect((hx+dx-8,hy-46,hx+dx-1,hy-8),4,fill=C('#ffd9ae'))
     blob(cv, hx-6, hy+8, 20, C('#ffffff',200), n=6, squash=0.6, seed=int(hx))
-arm([(rx+96,648),(rx+196,560),(560,492)], '#5f9a92', '#8fc4b8')
-hand(574,486)
-arm([(rx-96,648),(rx-168,552),(206,470)], '#7fb5ad', '#a8d3c8')
-hand(212,462)
+arm([(rx+96,648),(rx+210,566),(648,472)], '#5f9a92', '#8fc4b8')
+hand(660,466)
+arm([(rx-96,648),(rx-176,548),(196,462)], '#7fb5ad', '#a8d3c8')
+hand(202,454)
 # flour puffs at hands / shoulders
 blob(cv, 250, 520, 30, C('#ffffff',170), n=7, squash=0.7, seed=51)
 blob(cv, 520, 540, 26, C('#ffffff',150), n=7, squash=0.7, seed=53)
@@ -376,7 +374,7 @@ cv.rrect((rx-134,hy-134,rx+134,hy+140),88,fill=C('#fdf3e3'))
 cv.rrect((rx-134,hy-134,rx-40,hy+140),60,fill=C('#ffffff'))
 cv.rrect((rx+66,hy-134,rx+134,hy+140),50,fill=C('#f0dfc4'))
 # chef-ish flour cap blob on top (lost fight with flour)
-blob(cv, rx-30, hy-126, 74, C('#ffffff'), n=8, squash=0.55, seed=61)
+blob(cv, rx-34, hy-130, 58, C('#ffffff'), n=8, squash=0.5, seed=61)
 blob(cv, rx+52, hy-116, 48, C('#ffffff',240), n=7, squash=0.55, seed=67)
 # face screen
 cv.rrect((rx-104,hy-92,rx+104,hy+104),64,fill=C('#23424a'))
@@ -419,7 +417,8 @@ vd.ellipse([-260*S,-260*S,(W+260)*S,(W+260)*S],outline=C('#8a4a3a',90),width=190
 cv.img.alpha_composite(vig.filter(ImageFilter.GaussianBlur(90*S)))
 
 out = cv.img.resize((W,W), Image.LANCZOS).convert('RGB')
-for path in ('/output/entry.png', './output/entry.png'):
+targets = [os.environ['ENTRY_OUT']] if os.environ.get('ENTRY_OUT') else ['/output/entry.png', './output/entry.png']
+for path in targets:
     try:
         os.makedirs(os.path.dirname(path), exist_ok=True)
         out.save(path, 'PNG', optimize=True)
