@@ -101,8 +101,8 @@ for y in range(sky.height):
     t=y/sky.height
     col = lerp(C('#8fd0cf'), C('#ffd9a0'), min(1,t*1.25)) if t<0.72 else lerp(C('#ffd9a0'), C('#ffb59b'), (t-0.72)/0.28)
     sd.line([(0,y),(sky.width,y)], fill=col)
-sd.ellipse([(-80)*S,470*S,420*S,760*S], fill=C('#7fb98d'))
-sd.ellipse([300*S,510*S,760*S,780*S], fill=C('#5f9e76'))
+sd.ellipse([(-80)*S,545*S,430*S,780*S], fill=C('#93c49c'))
+sd.ellipse([290*S,580*S,770*S,800*S], fill=C('#6fae82'))
 mask = Image.new('L', sky.size, 0)
 ImageDraw.Draw(mask).ellipse((0,0,sky.width,sky.height), fill=255)
 sky.putalpha(mask)
@@ -173,8 +173,8 @@ cv.soft_ell((120,884,520,958), C('#6e3f2a',120), 20)
 cv.soft_ell((600,896,980,962), C('#6e3f2a',80), 24)
 
 # ---- flour bag spilled (floor right) + spill + footprints ----
-bx,by=716,836
-blob(cv, bx+40, 936, 120, C('#ffffff',235), n=8, squash=0.30, seed=7)
+bx,by=700,812
+blob(cv, bx+30, 930, 96, C('#ffffff',235), n=8, squash=0.30, seed=7)
 blob(cv, bx-60, 950, 74, C('#ffffff',220), n=7, squash=0.28, seed=3)
 # tipped bag
 bag = Image.new('RGBA',(340*S,300*S),(0,0,0,0))
@@ -192,11 +192,11 @@ for i in range(4):
     bd.ellipse([(190-2)*S,(yy-9)*S,(190+20)*S,(yy+9)*S], fill=C('#e0a458'))
 bd.line([(180*S,208*S),(180*S,140*S)], fill=C('#c98a3f'), width=5*S)
 bag=bag.rotate(24, resample=Image.BICUBIC, expand=True)
-bag=bag.resize((int(bag.width*0.82),int(bag.height*0.82)),Image.LANCZOS)
+bag=bag.resize((int(bag.width*0.74),int(bag.height*0.74)),Image.LANCZOS)
 cv.paste(bag, (bx-6, by-84))
 blob(cv, bx+96, 918, 58, C('#ffffff'), n=8, squash=0.4, seed=11)
 # flour footprints trailing to robot
-for i,(fx,fy,ang) in enumerate([(700,962,-18),(636,936,14),(574,966,-14),(512,940,12),(452,968,-10)]):
+for i,(fx,fy,ang) in enumerate([(648,958,-18),(588,928,14),(528,962,-14),(472,932,12)]):
     fp=Image.new('RGBA',(70*S,44*S),(0,0,0,0)); fd=ImageDraw.Draw(fp)
     fd.ellipse([8*S,10*S,52*S,34*S], fill=C('#ffffff',215))
     for tx in (46,56,62):
@@ -241,7 +241,6 @@ L_ell((520,210,712,440),fill=C('#e09a4e'))
 L_ell((552,226,690,400),fill=C('#eda95c'))
 # crust shading bottom
 L_arc((100,150,692,456),18,162,fill=C('#a85f2c',170),width=20)
-L_arc((66,258,260,466),30,150,fill=C('#a85f2c',150),width=14)
 # scoring slashes (cream, opening)
 for (sx,sy,ln,ang) in [(250,168,150,-24),(392,138,168,-24),(528,168,140,-24)]:
     slash=Image.new('RGBA',(240*S,90*S),(0,0,0,0)); sdr=ImageDraw.Draw(slash)
@@ -257,9 +256,9 @@ L_arc((330,104,620,258),200,325,fill=C('#8f5224',160),width=5)
 for (fx,fy,fr,sd_) in [(210,300,54,5),(470,300,66,9),(620,330,44,13),(330,380,50,17),(140,380,36,21)]:
     r3=random.Random(sd_); pts=[]
     for i in range(27):
-        a=2*math.pi*i/27; rr=fr*(0.7+0.4*abs(math.sin(a*4+sd_)))
+        a=2*math.pi*i/27; rr=fr*(0.86+0.22*abs(math.sin(a*3+sd_)))
         pts.append((fx+rr*math.cos(a), fy+rr*0.55*math.sin(a)))
-    L_poly(pts,fill=C('#ffffff',64))
+    L_poly(pts,fill=C('#fff6e6',92))
 # crust speckles / blisters
 for i in range(130):
     a=rng.random()*2*math.pi; rr=math.sqrt(rng.random())
@@ -274,8 +273,8 @@ loaf_r = loaf_r.resize((int(loaf_r.width*0.86), int(loaf_r.height*0.86)), Image.
 cv.paste(loaf_r, (316, -16))
 
 # steam curls above loaf (in scene space, after paste)
-for (sx,sy,sc) in [(560,120,1.0),(700,86,1.25),(836,140,0.85)]:
-    steam(cv, sx, sy, sc, C('#ffffff',175))
+for (sx,sy,sc) in [(585,118,0.7),(715,96,0.85),(845,132,0.6)]:
+    steam(cv, sx, sy, sc, C('#ffffff',140))
 sparkle(cv, 470, 150, 22, C('#fff3c4',235))
 sparkle(cv, 918, 300, 18, C('#fff3c4',220))
 sparkle(cv, 866, 120, 14, C('#ffffff',220))
@@ -311,11 +310,10 @@ cv.ell((rx-13,624,rx+13,650),fill=C('#d96f8c'))
 # pocket with wheat + tiny spoon
 cv.rrect((rx-52,726,rx+52,812),18,fill=C('#ffe9ef'))
 cv.rrect((rx-52,726,rx+52,748),10,fill=C('#f6c9d6'))
-for i in range(3):
-    yy=796-i*16
-    cv.ell((rx-24,yy-9,rx-2,yy+9),fill=C('#e0a458'))
-    cv.ell((rx+2,yy-9,rx+24,yy+9),fill=C('#e0a458'))
-cv.line([(rx,806),(rx,744)],fill=C('#c98a3f'),width=5)
+cv.ell((rx-30,756,rx-2,784),fill=C('#ef8fa8'))
+cv.ell((rx+2,756,rx+30,784),fill=C('#ef8fa8'))
+cv.poly([(rx-28,772),(rx+28,772),(rx,806)],fill=C('#ef8fa8'))
+cv.ell((rx-22,762,rx-10,774),fill=C('#f6c9d6'))
 cv.line([(rx+34,748),(rx+44,706)],fill=C('#d9a066'),width=9)
 cv.ell((rx+30,682,rx+60,714),fill=C('#d9a066'))
 cv.ell((rx+36,688,rx+54,708),fill=C('#b97f4a'))
@@ -347,8 +345,7 @@ def hand(hx,hy):
     blob(cv, hx-6, hy+8, 20, C('#ffffff',200), n=6, squash=0.6, seed=int(hx))
 arm([(rx+96,648),(rx+210,566),(648,472)], '#5f9a92', '#8fc4b8')
 hand(660,466)
-arm([(rx-96,648),(rx-176,548),(196,462)], '#7fb5ad', '#a8d3c8')
-hand(202,454)
+arm([(rx-96,648),(rx-176,548),(428,528)], '#7fb5ad', '#a8d3c8')
 # flour puffs at hands / shoulders
 blob(cv, 250, 520, 30, C('#ffffff',170), n=7, squash=0.7, seed=51)
 blob(cv, 520, 540, 26, C('#ffffff',150), n=7, squash=0.7, seed=53)
@@ -380,9 +377,9 @@ blob(cv, rx+52, hy-116, 48, C('#ffffff',240), n=7, squash=0.55, seed=67)
 cv.rrect((rx-104,hy-92,rx+104,hy+104),64,fill=C('#23424a'))
 cv.rrect((rx-104,hy-92,rx-30,hy+104),44,fill=C('#2e5560'))
 # flour dust on face screen edges
-blob(cv, rx-88, hy+78, 36, C('#ffffff',225), n=7, squash=0.6, seed=71)
+blob(cv, rx-92, hy+82, 24, C('#ffffff',200), n=7, squash=0.6, seed=71)
 blob(cv, rx+90, hy-70, 30, C('#ffffff',210), n=7, squash=0.6, seed=73)
-blob(cv, rx+6, hy+96, 40, C('#ffffff',200), n=7, squash=0.45, seed=79)
+blob(cv, rx-2, hy+100, 26, C('#ffffff',180), n=7, squash=0.45, seed=79)
 # eyes: left round glowing, right SQUINTING with pride (happy arc + brow)
 cv.soft_ell((rx-78,hy-48,rx-18,hy+22), C('#ffd166',120), 12)
 cv.ell((rx-70,hy-40,rx-26,hy+14),fill=C('#ffd166'))
@@ -400,7 +397,10 @@ cv.arc((rx-34,hy+18,rx+38,hy+86),8,172,fill=C('#ffd166'),width=6)
 # flour handprint on cheek
 blob(cv, rx-84, hy+6, 22, C('#ffffff',235), n=6, squash=0.8, seed=83)
 # chin flour drip
-blob(cv, rx+40, hy+118, 26, C('#ffffff',230), n=6, squash=0.7, seed=89)
+blob(cv, rx+40, hy+122, 17, C('#ffffff',210), n=6, squash=0.7, seed=89)
+# near forearm emerges from behind head, hand gripping board underside
+arm([(428,540),(462,512),(488,496)], '#7fb5ad', '#a8d3c8')
+hand(494,490)
 
 # foreground flour puffs + sparkles + grain
 for (fx,fy,fr,sd_) in [(150,940,54,97),(470,952,44,101),(940,950,50,103)]:
